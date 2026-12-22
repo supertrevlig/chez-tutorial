@@ -228,3 +228,24 @@ Continuations.
        (lambda (escape)
          (+ 2 (escape 3))))) ; => 4
 ```
+
+Libraries.
+
+```scheme
+;; file hello.sls
+(library (hello)
+  (export hello-world)
+  (import (rnrs base)
+          (rnrs io simple))
+  (define (hello-world)
+    (display "Hello World")
+    (newline)))
+```
+
+Using a library.
+
+```scheme
+;; with hello.sls on the library path, import and call the exported procedure
+(import (hello))
+(hello-world) ; prints: Hello World
+```
