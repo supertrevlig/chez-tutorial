@@ -61,3 +61,16 @@ Definitions.
   (let ((y 5))
     (+ x y))) ; => 7
 ```
+
+Forms.
+
+```scheme
+;; a definition is a form whose first subform is the keyword define
+(define x 2)
+
+;; an expression is also a form; here the first subform is the variable *
+(* x 3) ; => 6
+
+;; define, y, and 2 are subforms of this form
+(define y 2)
+```
