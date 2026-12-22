@@ -102,3 +102,21 @@ Procedures.
 ;; lambda evaluates to an unnamed procedure
 ((lambda (x) (+ x 3)) 2) ; => 5
 ```
+
+Procedure calls and syntactic keywords.
+
+```scheme
+;; define is a syntactic keyword, so this form is a definition, not a call
+(define (f x)
+  (+ x 3))
+
+;; f is bound to a procedure rather than a keyword, so this is a procedure call
+(f 2) ; => 5
+
+;; the first subform can be an expression that evaluates to a procedure
+((lambda (x) (+ x 3)) 2) ; => 5
+
+;; let is a syntactic keyword, so this form follows let's rules rather than being a call
+(let ((x 2))
+  (+ x 3)) ; => 5
+```
