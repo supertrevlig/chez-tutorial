@@ -42,3 +42,20 @@ chmod +x hello.ss
 ```bash
 scheme --script args.ss one two
 ```
+
+**The interaction environment**
+
+```scheme
+;; --script starts with all (chezscheme) bindings, so no import is needed
+(define b (box 2))
+(format #t "~a~%" (unbox b)) ; prints: 2
+```
+
+**Redefining top-level bindings**
+
+```scheme
+;; top-level definitions live in the interaction environment and can be redefined
+(define x 2)
+(define x 3)
+(format #t "~a~%" x) ; prints: 3
+```
