@@ -120,3 +120,23 @@ Procedure calls and syntactic keywords.
 (let ((x 2))
   (+ x 3)) ; => 5
 ```
+
+Assignment.
+
+```scheme
+;; the body of let evaluates its expressions in order, and the last value is the result
+(let ((x 2))
+  (set! x 3)
+  x) ; => 3
+
+;; set! can update the same binding more than once
+(let ((x 2))
+  (set! x 3)
+  (set! x (+ x 2))
+  x) ; => 5
+
+;; set! also updates a top-level binding
+(define y 2)
+(set! y 3)
+y ; => 3
+```
