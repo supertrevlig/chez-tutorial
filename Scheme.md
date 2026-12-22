@@ -200,3 +200,31 @@ Syntactic data and datum values.
 ;; quoted forms can represent whole Scheme definitions
 '(define (f x) (+ x 3)) ; => (define (f x) (+ x 3))
 ```
+
+Continuations.
+
+```scheme
+;; escape is called with 3, abandoning (+ 2 ...) and returning 3 to the caller of call-with-current-continuation
+(+ 1 (call-with-current-continuation
+       (lambda (escape)
+         (+ 2 (escape 3))))) ; => 4
+
+;; the escape procedure can be saved for later use
+(define saved #f)
+
+(+ 1 (call-with-current-continuation
+       (lambda (escape)
+         (set! saved escape)
+         2))) ; => 3
+
+;; calling the saved escape procedure reinstates the captured continuation
+(saved 4) ; => 5
+
+;; an escape procedure can be called multiple times
+(saved 5) ; => 6
+
+;; call/cc is the common short alias for call-with-current-continuation
+(+ 1 (call/cc
+       (lambda (escape)
+         (+ 2 (escape 3))))) ; => 4
+```
