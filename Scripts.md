@@ -1,4 +1,4 @@
-# Chez Scheme Scripts
+# Scripts
 
 **A basic Chez script**
 
