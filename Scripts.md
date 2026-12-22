@@ -72,3 +72,15 @@ scheme --script args.ss one two
 ```bash
 echo '(compile-script "hello.ss")' | scheme -q
 ```
+
+**Running a compiled script**
+
+```bash
+scheme --script hello.so
+```
+
+**Running a compiled executable script**
+
+```bash
+./hello.so
+```
