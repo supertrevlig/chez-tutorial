@@ -43,6 +43,22 @@ chmod +x hello.ss
 scheme --script args.ss one two
 ```
 
+**Environment variables**
+
+```scheme
+;; env.ss
+(format #t "missing: ~a~%" (getenv "CHEZ_MISSING"))
+(format #t "before: ~a~%" (getenv "CHEZ_TUTORIAL"))
+(putenv "CHEZ_TUTORIAL" "hello")
+(format #t "after: ~a~%" (getenv "CHEZ_TUTORIAL"))
+```
+
+**Running with an environment variable**
+
+```bash
+CHEZ_TUTORIAL=from-shell scheme --script env.ss
+```
+
 **The interaction environment**
 
 ```scheme
