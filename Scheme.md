@@ -140,3 +140,38 @@ Assignment.
 (set! y 3)
 y ; => 3
 ```
+
+Derived forms and macros.
+
+```scheme
+;; let can be written as an application of a lambda expression
+(let ((x 2) (y 3))
+  (+ x y)) ; => 5
+
+((lambda (x y) (+ x y)) 2 3) ; => 5
+
+;; the procedure definition shorthand is a derived form
+(define (f x)
+  (+ x 3))
+
+;; it is equivalent to an explicit lambda definition
+(define g
+  (lambda (x)
+    (+ x 3)))
+
+(f 2) ; => 5
+(g 2) ; => 5
+
+;; define-syntax creates a new syntactic keyword named def
+(define-syntax def
+  (syntax-rules ()
+    ((def name (arg ...) body)
+     (define (name arg ...)
+       body))))
+
+;; the def form expands to a procedure definition
+(def add3 (x)
+  (+ x 3))
+
+(add3 2) ; => 5
+```
