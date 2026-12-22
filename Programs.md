@@ -142,8 +142,6 @@ scheme --libdirs . --program main.ss
 (compile-program "main.ss")
 ```
 
-**Compiling a library and program in batch**
-
 ```bash
 echo '(compile-library "my/helpers.ss")
       (compile-program "main.ss")' | scheme -q
@@ -163,15 +161,9 @@ scheme --libdirs . --program main.so
 (compile-program "main.ss")
 ```
 
-**Compiling imported libraries automatically in batch**
-
 ```bash
 echo '(compile-imported-libraries #t)
       (compile-program "main.ss")' | scheme -q
-```
 
-**Enabling automatic library compilation from the command line**
-
-```bash
 echo '(compile-program "main.ss")' | scheme -q --compile-imported-libraries
 ```
