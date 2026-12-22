@@ -107,3 +107,29 @@ scheme --script hello.so
 scheme --script script.ss
 scheme --program program.ss
 ```
+
+**Using libraries in a script**
+
+```scheme
+;; script.ss
+(import (chezscheme) (my helpers))
+
+(format #t "~a~%" (helper 2))
+```
+
+**A library imported by the script**
+
+```scheme
+;; my/helpers.ss
+(library (my helpers)
+  (export helper)
+  (import (chezscheme))
+  (define (helper x)
+    (+ x 3)))
+```
+
+**Running a script with a library**
+
+```bash
+scheme --libdirs . --script script.ss
+```
