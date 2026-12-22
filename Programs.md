@@ -147,12 +147,6 @@ echo '(compile-library "my/helpers.ss")
       (compile-program "main.ss")' | scheme -q
 ```
 
-**Running a compiled program with a library**
-
-```bash
-scheme --libdirs . --program main.so
-```
-
 **Compiling imported libraries automatically**
 
 ```scheme
@@ -166,4 +160,10 @@ echo '(compile-imported-libraries #t)
       (compile-program "main.ss")' | scheme -q
 
 echo '(compile-program "main.ss")' | scheme -q --compile-imported-libraries
+```
+
+**Running a compiled program with a library**
+
+```bash
+scheme --libdirs . --program main.so
 ```
