@@ -84,3 +84,26 @@ scheme --script hello.so
 ```bash
 ./hello.so
 ```
+
+**A script uses the interaction environment**
+
+```scheme
+;; script.ss
+(format #t "Hello, world!~%")
+```
+
+**A top-level program declares its imports**
+
+```scheme
+;; program.ss
+#!chezscheme
+(import (chezscheme))
+(format #t "Hello, world!~%")
+```
+
+**Running a script versus a program**
+
+```bash
+scheme --script script.ss
+scheme --program program.ss
+```
