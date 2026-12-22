@@ -211,3 +211,89 @@ echo '(generate-wpo-files #t)
 ```bash
 scheme --program main-whole.so
 ```
+
+**Packaging a program with a boot file**
+
+```scheme
+;; boot.ss
+#!chezscheme
+(import (chezscheme))
+
+(suppress-greeting #t)
+
+(scheme-start
+  (lambda args
+    (format #t "Hello, world!~%")))
+```
+
+```scheme
+;; compile boot.ss to boot.so and package it as hello.boot
+(compile-program "boot.ss")
+(make-boot-file "hello.boot" '("petite") "boot.so")
+```
+
+```bash
+echo '(compile-program "boot.ss")
+      (make-boot-file "hello.boot" (quote ("petite")) "boot.so")' | scheme -q
+```
+
+**Running a boot file**
+
+```bash
+scheme -b ./hello.boot
+```
+
+**Running a boot file as an executable**
+
+```bash
+cp -f "$(command -v petite)" ./hello
+chmod +x ./hello
+SCHEMEHEAPDIRS=".:$(dirname "$(readlink -f "$(command -v petite)")")" ./hello
+```
+
+**Packaging a program with a library and a boot file**
+
+```scheme
+;; my/app.ss
+(library (my app)
+  (export main)
+  (import (chezscheme))
+
+  (define (main args)
+    (format #t "Hello, world!~%")))
+```
+
+```scheme
+;; boot.ss
+#!chezscheme
+(import (chezscheme) (my app))
+
+(suppress-greeting #t)
+
+(scheme-start
+  (lambda args
+    (main args)))
+```
+
+```scheme
+;; generate wpo files, compile the application, and package it as hello.boot
+(generate-wpo-files #t)
+(compile-imported-libraries #t)
+(compile-program "boot.ss")
+(compile-whole-program "boot.wpo" "boot-whole.so")
+(make-boot-file "hello.boot" '("petite") "boot-whole.so")
+```
+
+```bash
+echo '(generate-wpo-files #t)
+      (compile-imported-libraries #t)
+      (compile-program "boot.ss")
+      (compile-whole-program "boot.wpo" "boot-whole.so")
+      (make-boot-file "hello.boot" (quote ("petite")) "boot-whole.so")' | scheme -q
+```
+
+**Running a library-backed boot file**
+
+```bash
+scheme -b ./hello.boot
+```
