@@ -175,3 +175,28 @@ Derived forms and macros.
 
 (add3 2) ; => 5
 ```
+
+Syntactic data and datum values.
+
+```scheme
+;; a quoted number evaluates to the number itself
+'5 ; => 5
+
+;; a quoted boolean evaluates to the boolean itself
+'#t ; => #t
+
+;; a quoted symbol evaluates to the symbol whose name is foo
+'foo ; => foo
+
+;; a quoted list evaluates to a list of datum values
+'(1 2 3) ; => (1 2 3)
+
+;; a quoted vector evaluates to a vector of datum values
+'#(1 2 3) ; => #(1 2 3)
+
+;; quoted code is just data: a list whose first element is the symbol +
+'(+ 1 2) ; => (+ 1 2)
+
+;; quoted forms can represent whole Scheme definitions
+'(define (f x) (+ x 3)) ; => (define (f x) (+ x 3))
+```
