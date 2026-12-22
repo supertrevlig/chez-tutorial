@@ -1,4 +1,4 @@
-Literal values.
+**Literal values**
 
 ```scheme
 ;; a boolean literal evaluates to itself
@@ -8,7 +8,7 @@ Literal values.
 5 ; => 5
 ```
 
-Compound expressions.
+**Compound expressions**
 
 ```scheme
 ;; a compound expression applies + to its two operands
@@ -21,7 +21,7 @@ Compound expressions.
 (* (+ 1 2) (- 5 3)) ; => 6
 ```
 
-Variables and binding.
+**Variables and binding**
 
 ```scheme
 ;; let binds x to 2 and y to 3 within its body
@@ -40,7 +40,7 @@ Variables and binding.
     (+ x y))) ; => 5
 ```
 
-Definitions.
+**Definitions**
 
 ```scheme
 ;; define creates a top-level binding for x and has no value
@@ -62,7 +62,7 @@ Definitions.
     (+ x y))) ; => 7
 ```
 
-Forms.
+**Forms**
 
 ```scheme
 ;; a definition is a form whose first subform is the keyword define
@@ -75,7 +75,7 @@ Forms.
 (define y 2)
 ```
 
-Procedures.
+**Procedures**
 
 ```scheme
 ;; define creates a procedure named f that adds 3 to its argument
@@ -103,7 +103,7 @@ Procedures.
 ((lambda (x) (+ x 3)) 2) ; => 5
 ```
 
-Procedure calls and syntactic keywords.
+**Procedure calls and syntactic keywords**
 
 ```scheme
 ;; define is a syntactic keyword, so this form is a definition, not a call
@@ -121,7 +121,7 @@ Procedure calls and syntactic keywords.
   (+ x 3)) ; => 5
 ```
 
-Assignment.
+**Assignment**
 
 ```scheme
 ;; the body of let evaluates its expressions in order, and the last value is the result
@@ -141,7 +141,7 @@ Assignment.
 y ; => 3
 ```
 
-Derived forms and macros.
+**Derived forms and macros**
 
 ```scheme
 ;; let can be written as an application of a lambda expression
@@ -176,7 +176,7 @@ Derived forms and macros.
 (add3 2) ; => 5
 ```
 
-Syntactic data and datum values.
+**Syntactic data and datum values**
 
 ```scheme
 ;; a quoted number evaluates to the number itself
@@ -201,7 +201,7 @@ Syntactic data and datum values.
 '(define (f x) (+ x 3)) ; => (define (f x) (+ x 3))
 ```
 
-Continuations.
+**Continuations**
 
 ```scheme
 ;; escape is called with 3, abandoning (+ 2 ...) and returning 3 to the caller of call-with-current-continuation
@@ -229,7 +229,7 @@ Continuations.
          (+ 2 (escape 3))))) ; => 4
 ```
 
-Libraries.
+**Libraries**
 
 ```scheme
 ;; file hello.sls
@@ -242,7 +242,7 @@ Libraries.
     (newline)))
 ```
 
-Using a library.
+**Using a library**
 
 ```scheme
 ;; with hello.sls on the library path, import and call the exported procedure
