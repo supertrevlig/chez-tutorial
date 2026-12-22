@@ -74,3 +74,31 @@ Forms.
 ;; define, y, and 2 are subforms of this form
 (define y 2)
 ```
+
+Procedures.
+
+```scheme
+;; define creates a procedure named f that adds 3 to its argument
+(define (f x)
+  (+ x 3))
+
+;; calling f binds x to 2 and evaluates the body
+(f 2) ; => 5
+
+;; procedures are objects and can be passed as arguments
+(define (g p x)
+  (p x))
+
+;; the parameter p receives the procedure f
+(g f 2) ; => 5
+
+;; built-in operations such as + and * are procedures too
+(define (h op x y)
+  (op x y))
+
+(h + 2 3) ; => 5
+(h * 2 3) ; => 6
+
+;; lambda evaluates to an unnamed procedure
+((lambda (x) (+ x 3)) 2) ; => 5
+```
