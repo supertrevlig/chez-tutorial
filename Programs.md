@@ -167,3 +167,47 @@ echo '(compile-program "main.ss")' | scheme -q --compile-imported-libraries
 ```bash
 scheme --libdirs . --program main.so
 ```
+
+**Compiling a whole program**
+
+```scheme
+;; generate wpo files alongside the object files
+(generate-wpo-files #t)
+(compile-library "my/helpers.ss")
+(compile-program "main.ss")
+
+;; incorporate the program and library wpo files into one optimized object file
+(compile-whole-program "main.wpo" "main-whole.so")
+```
+
+```bash
+echo '(generate-wpo-files #t)
+      (compile-library "my/helpers.ss")
+      (compile-program "main.ss")
+      (compile-whole-program "main.wpo" "main-whole.so")' | scheme -q
+```
+
+**Combining whole-program optimization with automatic library compilation**
+
+```scheme
+;; generate wpo files for automatically compiled libraries too
+(generate-wpo-files #t)
+(compile-imported-libraries #t)
+(compile-program "main.ss")
+
+;; my/helpers.wpo is now available for incorporation
+(compile-whole-program "main.wpo" "main-whole.so")
+```
+
+```bash
+echo '(generate-wpo-files #t)
+      (compile-imported-libraries #t)
+      (compile-program "main.ss")
+      (compile-whole-program "main.wpo" "main-whole.so")' | scheme -q
+```
+
+**Running a compiled whole program**
+
+```bash
+scheme --program main-whole.so
+```
