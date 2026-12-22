@@ -4,6 +4,7 @@
 
 ```scheme
 ;; hello.ss
+;; #!chezscheme enables Chez syntax such as square brackets
 #!chezscheme
 (import (chezscheme))
 (format #t "Hello, world!~%")
@@ -47,7 +48,6 @@ chmod +x hello.ss
 
 ```scheme
 ;; chez-syntax.ss
-;; #!chezscheme enables Chez syntax such as square brackets
 #!chezscheme
 (import (chezscheme))
 
