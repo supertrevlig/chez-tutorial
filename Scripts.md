@@ -26,3 +26,19 @@ scheme --script hello.ss
 chmod +x hello.ss
 ./hello.ss
 ```
+
+**Command-line arguments**
+
+```scheme
+;; args.ss
+(format #t "script: ~a~%" (car (command-line)))
+(for-each (lambda (arg)
+            (format #t "arg: ~a~%" arg))
+          (cdr (command-line)))
+```
+
+**Running with arguments**
+
+```bash
+scheme --script args.ss one two
+```
