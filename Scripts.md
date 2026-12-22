@@ -59,3 +59,16 @@ scheme --script args.ss one two
 (define x 3)
 (format #t "~a~%" x) ; prints: 3
 ```
+
+**Compiling a script**
+
+```scheme
+;; compiles hello.ss to hello.so
+(compile-script "hello.ss")
+```
+
+**Compiling in batch**
+
+```bash
+echo '(compile-script "hello.ss")' | scheme -q
+```
