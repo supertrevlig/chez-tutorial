@@ -101,29 +101,6 @@ scheme --script hello.so
 ./hello.so
 ```
 
-**A script uses the interaction environment**
-
-```scheme
-;; script.ss
-(format #t "Hello, world!~%")
-```
-
-**A top-level program declares its imports**
-
-```scheme
-;; program.ss
-#!chezscheme
-(import (chezscheme))
-(format #t "Hello, world!~%")
-```
-
-**Running a script versus a program**
-
-```bash
-scheme --script script.ss
-scheme --program program.ss
-```
-
 **Using libraries in a script**
 
 ```scheme
@@ -148,4 +125,27 @@ scheme --program program.ss
 
 ```bash
 scheme --libdirs . --script script.ss
+```
+
+**A script uses the interaction environment**
+
+```scheme
+;; script.ss
+(format #t "Hello, world!~%")
+```
+
+**A top-level program declares its imports**
+
+```scheme
+;; program.ss
+#!chezscheme
+(import (chezscheme))
+(format #t "Hello, world!~%")
+```
+
+**Running a script versus a program**
+
+```bash
+scheme --script script.ss
+scheme --program program.ss
 ```
