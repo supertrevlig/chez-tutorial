@@ -131,3 +131,47 @@ scheme --program hello.so
 ```bash
 scheme --libdirs . --program main.ss
 ```
+
+**Compiling a library and program**
+
+```scheme
+;; compiles my/helpers.ss to my/helpers.so
+(compile-library "my/helpers.ss")
+
+;; compiles main.ss to main.so; the imported library must be compiled first
+(compile-program "main.ss")
+```
+
+**Compiling a library and program in batch**
+
+```bash
+echo '(compile-library "my/helpers.ss")
+      (compile-program "main.ss")' | scheme -q
+```
+
+**Running a compiled program with a library**
+
+```bash
+scheme --libdirs . --program main.so
+```
+
+**Compiling imported libraries automatically**
+
+```scheme
+;; compiles missing or stale imported libraries before compiling the program
+(compile-imported-libraries #t)
+(compile-program "main.ss")
+```
+
+**Compiling imported libraries automatically in batch**
+
+```bash
+echo '(compile-imported-libraries #t)
+      (compile-program "main.ss")' | scheme -q
+```
+
+**Enabling automatic library compilation from the command line**
+
+```bash
+echo '(compile-program "main.ss")' | scheme -q --compile-imported-libraries
+```
