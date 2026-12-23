@@ -14,13 +14,19 @@
 
 "abc"					; => "abc"
 
+'foo					; => foo
+
+'#:bar					; uninterned
+
+;; Quote
+
+'(+ 1 2)				; => (+ 1 2)
+
+(quote (+ 1 2))				; => (+ 1 2)
+
 ;; Expressions
 
 (+ 1 2)					; => 3
-
-;; Quotes
-
-'(+ 1 2)				; => (+ 1 2)
 
 ;; Top-level bind
 
@@ -180,4 +186,88 @@ val					; => 2
 		    #f
 		    (even? (- n 1))))])	; <- even? is visible
   (even? 10))				; => #t
+
+
+;; Symbols
+
+'foo 					; => foo
+(quote foo) 				; => foo
+
+(define x 3)
+x 					; => 3
+'x					; => x
+
+'symbol
+'hello-world
+'foo?
+
+(symbol? 'foo) 				; => #t
+(symbol? "foo")				; => #f
+
+(symbol->string 'foo) 			; => "foo"
+(string->symbol "foo") 			; => foo
+
+(eq? 'foo 'foo) 			; => #t
+(eq? 'foo 'Foo) 			; => #f
+
+(eq? 'foo (string->symbol "foo")) 	; => #t
+
+;; Uninterned symbols
+
+(symbol? '#:foo) 			; => #t
+(eq? '#:foo '#:foo)			; => #f
+
+(symbol->string '#:foo) 		; => "foo"
+
+;; Gensym
+
+(symbol? (gensym)) 			; => #t
+(eq? (gensym) (gensym)) 		; => #f
+(symbol->string (gensym "tmp")) 	; => "tmp"
+
+;; Pairs
+
+(cons 1 2) 				; => (1 . 2)
+'(1 . 2)				; => (1 . 2)
+
+(pair? '()) 				; => #f
+(pair? '(1 . 2)) 			; => #t
+(pair? '(1 2)) 				; => #t
+
+(car '(1 . 2)) 				; => 1
+(cdr '(1 . 2)) 				; => 2
+
+;; Lists
+
+'()					; => ()
+
+(null? '()) 				; => #t
+(null? '(1))				; => #f
+
+(cons 1 '()) 				; => (1)
+(cons 1 '(2 3)) 			; => (1 2 3)
+(list 1 2 3)				; => (1 2 3)
+'(1 2 3)				; => (1 2 3)
+
+(list? '(1 . 2))			; => #f
+
+(list? '()) 				; => #t
+(list? '(1 2 3)) 			; => #t
+
+(length '()) 				; => 0
+(length '(1 2 3)) 			; => 3
+
+(car '(1 2 3))				; => 1
+(cdr '(1 2 3))				; => (2 3)
+
+(cadr '(1 2 3))				; => 2
+
+(list-ref '(1 2 3) 0)			; => 1
+
+(list-tail '(1 2 3) 1) 			; => (2 3)
+
+(append '(1 2) '(3 4)) 			; => (1 2 3 4)
+
+(reverse '(1 2 3))			; => (3 2 1)
+
 
