@@ -22,6 +22,20 @@
 "\141" ; => "a"
 ```
 
+**Strings are mutable sequences of characters**
+
+```scheme
+;; a string is a sequence of Unicode characters, not bytes
+(string-length "😀") ; => 1
+(string-ref "😀" 0) ; => #\😀
+(char->integer (string-ref "😀" 0)) ; => #x1F600
+
+;; strings are mutable and can be changed in place
+(let ([s (string-copy "😀!")])
+  (string-set! s 1 #\?)
+  s) ; => "😀?"
+```
+
 **String predicates and length**
 
 ```scheme
