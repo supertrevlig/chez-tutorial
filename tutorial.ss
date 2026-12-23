@@ -245,9 +245,13 @@ x 					; => 3
 (null? '(1))				; => #f
 
 (cons 1 '()) 				; => (1)
-(cons 1 '(2 3)) 			; => (1 2 3)
+(cons 1 '(2)) 				; => (1 2)
 (list 1 2 3)				; => (1 2 3)
-'(1 2 3)				; => (1 2 3)
+'(1 2 3 4)				; => (1 2 3 4)
+
+(make-list 3 'x) 			; => (x x x)
+(iota 4)				; => (0 1 2 3)
+(list-copy '(1 2 3))			; => (1 2 3)
 
 (list? '(1 . 2))			; => #f
 
@@ -257,6 +261,14 @@ x 					; => 3
 (length '()) 				; => 0
 (length '(1 2 3)) 			; => 3
 
+(let ([p (list 1 2)])
+  (set-car! p 3)
+  p) ; => (3 2)
+
+(let ([p (list 1 2)])
+  (set-cdr! p '(3 4))
+  p) ; => (1 3 4)
+
 (car '(1 2 3))				; => 1
 (cdr '(1 2 3))				; => (2 3)
 
@@ -264,10 +276,117 @@ x 					; => 3
 
 (list-ref '(1 2 3) 0)			; => 1
 
+(list-head '(1 2 3) 2) 			; => (1 2)
 (list-tail '(1 2 3) 1) 			; => (2 3)
+
+(last-pair '(1 2 3))			; => (3)
 
 (append '(1 2) '(3 4)) 			; => (1 2 3 4)
 
+; eq? ,symbols and identity
+(memq 'b '(a b c)) 			; => (b c) 
+(memq 'z '(a b c)) 			; => #f
+
+; eqv?, numbers and characters
+(memv 2 '(1 2 3)) 			; => (2 3)
+
+; equal?, the rest
+(member '(2) '((1) (2) (3))) 		; => ((2) (3))
+
+;; Association lists
+
+(assq 'b '((a 1) (b 2))) 		; => (b 2)
+
+(assv 2 '((1 a) (2 b)))			; => (2 b)
+
+(assoc "foo" '(("xyz" 1) ("foo" 2))) 	; => ("foo" 2)
+
+;; 
+
+(map (lambda (n) (* n 2)) '(1 2 3)) 	; => (2 4 6)
+
+(map + '(1 2) '(3 4)) 			; => (4 6)
+
+(filter odd? '(1 2 3 4))		; => (1 3)
+
 (reverse '(1 2 3))			; => (3 2 1)
+
+(for-each 
+  (lambda (x) (format #t "~a " x)) 
+  '(1 2 3)) 				; prints: 1 2 3
+
+(fold-left + 0 '(1 2 3 4))		; => 10
+
+(fold-right cons '() '(1 2 3))		; => (1 2 3)
+
+
+;; Characters
+
+#\a
+#\λ 
+#\😀
+#\space
+#\tab
+#\esc
+#\044					; => #\$
+
+(char? #\a)				; => #t
+
+(char=? #\a #\a)			; => #t
+(char-ci=? #\a #\A)			; => #t
+
+(char->integer #\A)			; => 65
+(char->integer #\😀) 			; => 128512
+
+(integer->char 65)			; => #\A
+(integer->char 128512)			; => #\😀
+
+;; Strings
+
+"abc"
+"A😀B"
+
+(string #\A #\😀 #\C)			; => "A😀C"
+
+(make-string 3 #\😀)			; => "😀😀😀"
+
+(string-copy "A😀C")			; => "A😀C"
+
+(let ([s "ABC"])
+  (string-set! s 1 #\😀)
+  s)					; => "A😀C"
+
+(string? "A😀B")			; => #t
+
+(string-ref "A😀C" 1)			; => #\😀
+
+(substring "A😀C" 0 2)			; => "A😀"
+
+(string-length "A😀C")			; => 3
+
+(string-append "A😀C" "C😀A")		; => "A😀CC😀A"
+
+(string->list "A😀C")			; => (#\A #\😀 #\C)
+
+(string->number "99")			; => 99
+
+(string->number "aa")			; => #f
+
+(number->string 99)			; => "99"
+
+(string->symbol "abc")			; => abc
+
+(symbol->string 'abc)			; => "abc"
+
+(string-for-each
+  (lambda (ch)
+    (format #t "~a " ch))
+  "cat") ; prints: c a t
+
+;; Vectors
+
+
+;; Bytevectors
+
 
 
