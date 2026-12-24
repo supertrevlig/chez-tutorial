@@ -859,7 +859,51 @@ some-number                                    ; => 3
   "cat")                                       ; prints: c a t
 
 
-;;; 11. Vectors
+;;; 11. Boxes
+;;; =========
+
+;; A box is a cell that contains a single value. Boxes provide a simple way
+;; to share mutable state and are a Chez Scheme extension. box creates a
+;; fresh mutable box, and the printer uses #& notation for boxes.
+
+(box 3)                                        ; => #&3
+(box 'a)                                       ; => #&a
+
+;; box? recognizes boxes, and unbox returns the value stored in a box.
+
+(box? (box 3))                                 ; => #t
+(box? 3)                                       ; => #f
+(unbox (box 'a))                               ; => a
+
+;; Every call to box creates a fresh cell, even when the contents are equal.
+
+(eq? (box 3) (box 3))                          ; => #f
+
+;; set-box! replaces the contents of a mutable box and returns an
+;; unspecified value.
+
+(let ([b (box 3)])
+  (set-box! b (+ (unbox b) 1))
+  (unbox b))                                   ; => 4
+
+;; Binding a box to another name does not copy the cell. A change made
+;; through one name is therefore visible through every name for that box.
+
+(let* ([b (box 3)]
+       [alias b])
+  (set-box! alias 4)
+  (unbox b))                                   ; => 4
+
+;; box-immutable creates a box whose contents cannot be replaced.
+;; mutable-box? and immutable-box? distinguish the two kinds of boxes.
+;; unbox can be used with either kind.
+
+(mutable-box? (box 3))                         ; => #t
+(immutable-box? (box-immutable 3))             ; => #t
+(unbox (box-immutable 3))                      ; => 3
+
+
+;;; 12. Vectors
 ;;; ===========
 
 ;; Vectors are fixed-length sequences of arbitrary objects. Unlike lists,
@@ -915,7 +959,7 @@ some-number                                    ; => 3
   '#(1 2 3))                                   ; prints: 1 2 3
 
 
-;;; 12. Bytevectors
+;;; 13. Bytevectors
 ;;; ===============
 
 ;; Bytevectors are fixed-length sequences of 8-bit bytes. They are useful
@@ -968,7 +1012,7 @@ some-number                                    ; => 3
   bv)                                          ; => #vu8(1 0)
 
 
-;;; 13. Hashtables
+;;; 14. Hashtables
 ;;; ==============
 
 ;; A hashtable is a mutable mapping from keys to values. Its equivalence
@@ -1022,7 +1066,7 @@ some-number                                    ; => 3
   (list ks vs))                                ; => (#((x x)) #(1))
 
 
-;;; 14. Records
+;;; 15. Records
 ;;; ===========
 
 ;; A record type describes a fixed collection of named fields. A record is
@@ -1084,7 +1128,7 @@ some-number                                    ; => 3
 (record-type-field-names (record-rtd p))       ; => #(x y)
 
 
-;;; 15. Exceptions and conditions
+;;; 16. Exceptions and conditions
 ;;; =============================
 
 ;; An exception interrupts normal evaluation and transfers control to an
