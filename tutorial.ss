@@ -59,6 +59,10 @@
 ;; A variable reference evaluates to the value stored in the location
 ;; associated with the variable. The identifier + is an ordinary variable
 ;; whose initial value is the addition procedure.
+;;
+;; A predicate is a procedure that returns a boolean; predicate names
+;; conventionally end in ?. procedure? reports whether its argument is a
+;; procedure.
 
 (procedure? +)                                 ; => #t
 
@@ -120,6 +124,8 @@
 5.0                                            ; => 5.0
 3+5i                                           ; => 3+5i
 
+;; exact? reports whether its argument is an exact number.
+
 (exact? 3/4)                                   ; => #t
 (exact? 5.0)                                   ; => #f
 
@@ -154,6 +160,17 @@
 ;; are already self-evaluating. Quoted objects are literal constants and
 ;; should not be modified. Use constructors such as list, string, and
 ;; vector when fresh mutable objects are required.
+
+;; Quasiquote constructs data while allowing selected subexpressions to be
+;; evaluated. A backquote (`) introduces a quasiquoted datum, a comma (,)
+;; marks an expression to evaluate, and comma-at (,@) evaluates an
+;; expression whose list value is spliced into the surrounding list.
+;;
+;; These are abbreviations for quasiquote, unquote, and unquote-splicing,
+;; respectively.
+
+`(a ,(+ 1 1))                                  ; => (a 2)
+`(a ,@(list 1 2) z)                            ; => (a 1 2 z)
 
 
 ;;; 3. Variables, definitions, and local bindings
@@ -305,6 +322,21 @@ counter                                        ; => 1
 (apply-twice square 3)                         ; => 81
 (apply-twice (lambda (n) (+ n 1)) 10)          ; => 12
 
+;; The parameter specification of lambda can also describe a variable number
+;; of arguments. A single variable receives a list containing every argument.
+;; In a dotted parameter list, the variable after the dot receives a list of
+;; the arguments remaining after the named parameters have been bound.
+
+((lambda args args) 1 2 3)                     ; => (1 2 3)
+((lambda (x . rest) (list x rest)) 1 2 3)      ; => (1 (2 3))
+
+;; apply calls a procedure with arguments taken from a list. Its final
+;; argument must be a proper list. Any preceding arguments are supplied
+;; individually before the elements of that list.
+
+(apply + '(1 2 3 4))                           ; => 10
+(apply + 1 2 '(3 4))                           ; => 10
+
 ;; A procedure retains the environment in effect when its lambda expression
 ;; was evaluated. Such a procedure is commonly called a closure.
 
@@ -363,6 +395,9 @@ counter                                        ; => 1
 ;; cond evaluates tests in order and selects the first clause whose test
 ;; yields a true value. The expressions in that clause are evaluated, and
 ;; the values of its last expression are returned.
+;;
+;; not returns #t only when its argument is #f and returns #f otherwise.
+;; real? reports whether its argument is a real number.
 
 (define (classify-number x)
   (cond
@@ -521,6 +556,9 @@ some-number                                    ; => 3
 'hello-world                                   ; => hello-world
 'foo?                                          ; => foo?
 
+;; symbol? reports whether its argument is a symbol. A string with the same
+;; printed name is not a symbol.
+
 (symbol? 'foo)                                 ; => #t
 (symbol? "foo")                                ; => #f
 
@@ -562,6 +600,8 @@ some-number                                    ; => 3
 (car '(1 . 2))                                 ; => 1
 (cdr '(1 . 2))                                 ; => 2
 
+;; pair? recognizes pairs. The empty list is not a pair.
+
 (pair? '(1 . 2))                               ; => #t
 (pair? '())                                    ; => #f
 
@@ -573,11 +613,14 @@ some-number                                    ; => 3
 (cons 1 '(2 3))                                ; => (1 2 3)
 (cons 1 2)                                     ; => (1 . 2)
 
+;; list? reports whether its argument is a proper list. A nonempty proper
+;; list is also a pair, because its first pair is part of the list.
+
 (list? '(1 2 3))                               ; => #t
 (list? '(1 . 2))                               ; => #f
 (pair? '(1 2 3))                               ; => #t
 
-;; The empty list is not a pair and has its own distinct type.
+;; null? recognizes only the empty list, which has its own distinct type.
 
 '()                                            ; => ()
 (null? '())                                    ; => #t
@@ -666,7 +709,9 @@ some-number                                    ; => 3
 (map + '(1 2) '(3 4))                          ; => (4 6)
 
 ;; for-each applies a procedure for its side effects and returns an
-;; unspecified value.
+;; unspecified value. display writes a human-readable representation of its
+;; argument to the current output port without adding a newline; it also
+;; returns an unspecified value.
 
 (for-each
   (lambda (x)
@@ -675,7 +720,8 @@ some-number                                    ; => 3
   '(1 2 3))                                    ; prints: 1 2 3
 
 ;; filter returns a list containing only the elements for which the
-;; predicate returns true, preserving their original order.
+;; predicate returns true, preserving their original order. odd? returns
+;; #t for odd integers and #f for other integers.
 
 (filter odd? '(1 2 3 4))                       ; => (1 3)
 
@@ -720,6 +766,9 @@ some-number                                    ; => 3
 
 #\044                                          ; => #\$
 
+;; char? recognizes characters. char=? compares characters case-sensitively,
+;; while char-ci=? ignores case.
+
 (char? #\a)                                    ; => #t
 (char=? #\a #\a)                               ; => #t
 (char-ci=? #\a #\A)                            ; => #t
@@ -755,8 +804,9 @@ some-number                                    ; => 3
   (string-set! s 1 #\😀)
   s)                                           ; => "A😀C"
 
-;; String indices are zero-based character indices, not byte offsets.
-;; string-length therefore counts characters rather than encoded bytes.
+;; string? recognizes strings. String indices are zero-based character
+;; indices, not byte offsets, and string-length counts characters rather
+;; than encoded bytes.
 
 (string? "A😀B")                               ; => #t
 (string-length "A😀C")                         ; => 3
@@ -803,6 +853,9 @@ some-number                                    ; => 3
 (vector 1 2 3)                                 ; => #(1 2 3)
 (make-vector 3 'x)                             ; => #(x x x)
 (vector-copy '#(1 2 3))                        ; => #(1 2 3)
+
+;; vector? recognizes vectors. vector-length returns the number of elements,
+;; and vector-ref selects an element by its zero-based index.
 
 (vector? '#(1))                                ; => #t
 (vector-length '#(a b c))                      ; => 3
