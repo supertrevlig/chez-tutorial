@@ -1,66 +1,99 @@
-;;
-;; Scheme
-;;
-
-;; Literals
+;; --------------------------------------------------------------------+
+;; LITERALS                                                     
+;;                                                                     
+;; Literals evaluate to themselves.                                   
+;; --------------------------------------------------------------------+
 
 #t                                             ;  #t
 #f                                             ;  #f 
-
 5                                              ;  5
 5.0                                            ;  5.0
 3/5                                            ;  3/5
 3+5i                                           ;  3+5i
-
 "abc"                                          ;  "abc"
-
 'foo                                           ;  foo
 
-'#:bar                                         ; <- uninterned symbol
+; etc ...
 
-;; Quote
-
-'(+ 1 2)                                       ;  (+ 1 2)
+;; --------------------------------------------------------------------+
+;; QUOTE                                                        
+;;                                                                     
+;; Forms in a (quote ...) are not evaluated.                              
+;; --------------------------------------------------------------------+
 
 (quote (+ 1 2))                                ;  (+ 1 2)
+'(+ 1 2)                                       ;  (+ 1 2)
 
-;; Expressions
+
+;; --------------------------------------------------------------------+
+;; EXPRESSIONS                                                  
+;; --------------------------------------------------------------------+
 
 (+ 1 2)                                        ;  3
 
-;; Top-level bind
+
+;; --------------------------------------------------------------------+
+;; DEFINE
+;;                                                                     
+;; Top-level definitions bind names visible to later expressions.     
+;; --------------------------------------------------------------------+
 
 (define x 1)
 (define y 2)
 
 (+ x y)                                        ;  3
 
-;; Local bind
+
+;; --------------------------------------------------------------------+
+;; LET
+;;                                                                     
+;; (let ...) introduces local bindings visible only in its body.            
+;; --------------------------------------------------------------------+
 
 (let ([a 1]
       [b 2])
   (+ a b))                                     ; => 3
 
-;; Local bind, earlier binds are visible in later initializers (the -* part)
+
+;; --------------------------------------------------------------------+
+;; LET*
+;;                                                                     
+;; (let* ...) binds sequentially; earlier bindings are visible later.       
+;; --------------------------------------------------------------------+
 
 (let* ([x 1]
        [y (+ x 1)])                            ; <- x is visible
   y)                                           ; => 2
 
-;; Local bind using define
+
+;; --------------------------------------------------------------------+
+;; INTERNAL DEFINITIONS                                         
+;;                                                                     
+;; (define ...) in a body creates local bindings.
+;; --------------------------------------------------------------------+
 
 (let ()
   (define x 1)                                 ; <- x is local to (let ...)
   x)                                           ; => 1
 
-;; Set!
+
+;; --------------------------------------------------------------------+
+;; SET!
+;;                                                                     
+;; (set! ...) assigns a new value to an existing binding.
+;; --------------------------------------------------------------------+
 
 (define v 10)
 (set! v 11)
 
 v                                              ;  11
 
-;; Conditionals
+
+;; --------------------------------------------------------------------+
+;; CONDITIONALS
+;;                                                                     
+;; Conditional forms choose expressions based on test results.
+;; --------------------------------------------------------------------+
 
 (if (> 2 1) "a" "b")                           ;  "a"
 
@@ -82,7 +115,12 @@ v                                              ;  11
     [(< x 0) 'negative]
     [else 'zero]))                             ; => negative
 
-;; Define a function
+
+;; --------------------------------------------------------------------+
+;; FUNCTION DEFINITIONS
+;;                                                                     
+;; (define (f args ...) body ...) defines a procedure (lambda shorthand).
+;; --------------------------------------------------------------------+
 
 (define (f x)
   (* x 2))
@@ -95,14 +133,22 @@ v                                              ;  11
 
 (f 7)                                          ;  14
 
-;; Functions are first-class values
+;; --------------------------------------------------------------------+
+;; FIRST-CLASS PROCEDURES
+;;                                                                     
+;; Procedures are values; they can be passed as arguments and returned.
+;; --------------------------------------------------------------------+
 
 (define (g f x)
   (+ 1/2 (f x)))
 
 (g f 7)                                        ;  4
 
-;; Lambdas closes over the lexical environment
+;; --------------------------------------------------------------------+
+;; CLOSURES
+;;                                                                     
+;; Lambdas close over their lexical environment, capturing bindings.
+;; --------------------------------------------------------------------+
 
 (define val 1)
 
@@ -127,7 +173,11 @@ val                                            ;  2
 (inc-2)                                        ;  2
 
 
-;; Loops & Recursion
+;; --------------------------------------------------------------------+
+;; LOOPS AND RECURSION
+;;                                                                     
+;; Iteration uses do, named let, recursion, and iteration procedures.
+;; --------------------------------------------------------------------+
 
 ;; Do 
 
@@ -188,7 +238,11 @@ val                                            ;  2
   (even? 10))                                  ; => #t
 
 
-;; Symbols
+;; --------------------------------------------------------------------+
+;; SYMBOLS
+;;                                                                     
+;; Symbols are interned names, usually written with quote.
+;; --------------------------------------------------------------------+
 
 'foo                                           ;  foo
 (quote foo)                                    ;  foo
@@ -225,7 +279,11 @@ x                                              ;  3
 (eq? (gensym) (gensym))                        ;  #f
 (symbol->string (gensym "tmp"))                ;  "tmp"
 
-;; Pairs
+;; --------------------------------------------------------------------+
+;; PAIRS
+;;                                                                     
+;; Pairs combine two values; cons builds them, car/cdr select.
+;; --------------------------------------------------------------------+
 
 (cons 1 2)                                     ;  (1 . 2)
 '(1 . 2)                                       ;  (1 . 2)
@@ -237,7 +295,11 @@ x                                              ;  3
 (car '(1 . 2))                                 ;  1
 (cdr '(1 . 2))                                 ;  2
 
-;; Lists
+;; --------------------------------------------------------------------+
+;; LISTS
+;;                                                                     
+;; Lists are chains of pairs ending in the empty list '().
+;; --------------------------------------------------------------------+
 
 '()                                            ;  ()
 
@@ -320,7 +382,11 @@ x                                              ;  3
 (fold-right cons '() '(1 2 3))                 ;  (1 2 3)
 
 
-;; Characters
+;; --------------------------------------------------------------------+
+;; CHARACTERS
+;;                                                                     
+;; Characters are Unicode scalar values, written with #\ notation.
+;; --------------------------------------------------------------------+
 
 #\a
 #\λ 
@@ -341,7 +407,11 @@ x                                              ;  3
 (integer->char 65)                             ;  #\A
 (integer->char 128512)                         ;  #\😀
 
-;; Strings
+;; --------------------------------------------------------------------+
+;; STRINGS
+;;                                                                     
+;; Strings are mutable sequences of characters.
+;; --------------------------------------------------------------------+
 
 "abc"
 "A😀B"
@@ -383,7 +453,11 @@ x                                              ;  3
     (format #t "~a " ch))
   "cat")                                       ;  Prints: c a t
 
-;; Vectors
+;; --------------------------------------------------------------------+
+;; VECTORS
+;;                                                                     
+;; Vectors are fixed-length mutable arrays of heterogeneous values.
+;; --------------------------------------------------------------------+
 
 '#()                                           ;  #()
 '#(1 2 3)                                      ;  #(1 2 3)
@@ -419,7 +493,11 @@ x                                              ;  3
   '#(1 2 3))                                   ;  Prints: 1 2 3
 
 
-;; Bytevectors
+;; --------------------------------------------------------------------+
+;; BYTEVECTORS
+;;                                                                     
+;; Bytevectors are mutable arrays of 8-bit bytes.
+;; --------------------------------------------------------------------+
 
 
 #vu8()                                         ;  #vu8()
@@ -470,7 +548,11 @@ x                                              ;  3
   bv)                                          ; => #vu8(1 0)
 
 
-;; Hashtables
+;; --------------------------------------------------------------------+
+;; HASHTABLES
+;;                                                                     
+;; Hashtables map keys to values using hashing and an equality check.
+;; --------------------------------------------------------------------+
 
 (define ht-eq (make-eq-hashtable))
 
