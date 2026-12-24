@@ -1005,6 +1005,91 @@ some-number                                    ; => 3
 (record-type-field-names (record-rtd p))       ; => #(x y)
 
 
+;;; 15. Exceptions and conditions
+;;; =============================
+
+;; An exception interrupts normal evaluation and transfers control to an
+;; exception handler. Exceptions may be raised by primitive operations or
+;; explicitly by a program. A condition is an object that describes an
+;; exceptional situation, although raise permits any Scheme object to be
+;; raised.
+;;
+;; guard establishes an exception handler for its body:
+;;
+;;   (guard (exception-variable clause ...) body ...)
+;;
+;; If the body returns normally, guard returns its values. If an exception
+;; is raised, the variable is bound to the raised object and the clauses
+;; are tested in order, much like cond clauses. The values of the selected
+;; clause become the values of the guard expression. If no clause matches,
+;; the exception is re-raised to an enclosing handler.
+
+(guard (ex
+        [(eq? ex 'boom) 'caught]
+        [else 'something-else])
+  (raise 'boom))                               ; => caught
+
+;; When no exception is raised, the handler clauses are not used.
+
+(guard (ex
+        [else 'not-raised])
+  (+ 1 2))                                     ; => 3
+
+;; The error procedure raises a non-continuable exception described by an
+;; error condition. Its arguments identify the source of the error, supply
+;; a message, and optionally provide irritants related to the failure.
+
+(guard (ex
+        [(error? ex)
+         (list (condition-who ex)
+               (condition-message ex)
+               (condition-irritants ex))])
+  (error 'example "invalid value" 42))
+;; => (example "invalid value" (42))
+
+;; error? is a condition predicate. condition-who, condition-message, and
+;; condition-irritants retrieve the corresponding components. The irritants
+;; are returned as a list.
+
+;; assertion-violation is similar to error, but reports a violation of a
+;; procedure's requirements. Many primitive operations raise assertion
+;; violations for invalid arguments.
+
+(guard (ex
+        [(assertion-violation? ex) 'assertion])
+  (assertion-violation 'example "expected a number" 'x))
+;; => assertion
+
+(guard (ex
+        [(assertion-violation? ex) 'assertion])
+  (car '()))                                   ; => assertion
+
+;; Conditions can have several components, so more than one condition
+;; predicate may be true of the same object. make-error constructs a simple
+;; error condition; condition combines condition objects into a compound
+;; condition.
+
+(define demo-condition
+  (condition
+    (make-error)
+    (make-message-condition "bad value")
+    (make-irritants-condition '(42))))
+
+(condition? demo-condition)                    ; => #t
+(error? demo-condition)                        ; => #t
+(message-condition? demo-condition)            ; => #t
+(condition-message demo-condition)             ; => "bad value"
+(condition-irritants demo-condition)           ; => (42)
+(warning? demo-condition)                      ; => #f
+
+;; A condition constructed in this way can be raised and handled like the
+;; conditions created by error or by primitive operations.
+
+(guard (ex
+        [(error? ex) (condition-message ex)])
+  (raise demo-condition))                      ; => "bad value"
+
+
 ;;; Further reading
 ;;; ===============
 ;;;
