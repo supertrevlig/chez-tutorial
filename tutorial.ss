@@ -235,6 +235,32 @@ z                                              ; => 10
 ;; The initializer (+ x 1) refers to the outer x, because the inner binding
 ;; is not yet in scope there. The body refers to the inner x.
 
+;; The procedure values returns its arguments as multiple values. Most
+;; expression contexts expect exactly one value, so multiple results must
+;; be received by a context that supports them. let-values binds the values
+;; returned by an expression using parameter lists similar to those of
+;; lambda.
+
+(let-values ([(x y) (values 1 2)])
+  (+ x y))                                     ; => 3
+
+;; Multiple-value returns are also used by library procedures. div-and-mod
+;; returns both the quotient and remainder of its two numeric arguments.
+
+(let-values ([(q r) (div-and-mod 17 5)])
+  (list q r))                                  ; => (3 2)
+
+;; call-with-values provides another way to consume multiple values. It
+;; calls the first procedure with no arguments, then passes all of its
+;; results as arguments to the second procedure.
+
+(call-with-values
+  (lambda () (values 1 2))
+  +)                                           ; => 3
+
+;; let*-values is the sequential counterpart of let-values, just as let*
+;; is the sequential counterpart of let.
+
 ;; set! is assignment, not definition. It evaluates an expression and stores
 ;; the resulting value in the location of an existing variable binding.
 ;; The result of the set! expression itself is unspecified.
