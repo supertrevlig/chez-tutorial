@@ -660,11 +660,13 @@ some-number                                    ; => 3
 (assoc "foo" '(("xyz" 1) ("foo" 2)))           ; => ("foo" 2)
 
 ;; map applies a procedure to corresponding elements of one or more lists
-;; and returns a list of the results. for-each instead applies a procedure
-;; for its side effects and returns an unspecified value.
+;; and returns a list of the results.
 
 (map (lambda (n) (* n 2)) '(1 2 3))            ; => (2 4 6)
 (map + '(1 2) '(3 4))                          ; => (4 6)
+
+;; for-each applies a procedure for its side effects and returns an
+;; unspecified value.
 
 (for-each
   (lambda (x)
@@ -672,13 +674,30 @@ some-number                                    ; => 3
     (display " "))
   '(1 2 3))                                    ; prints: 1 2 3
 
+;; filter returns a list containing only the elements for which the
+;; predicate returns true, preserving their original order.
+
 (filter odd? '(1 2 3 4))                       ; => (1 3)
+
+;; reverse returns a list containing the same elements in reverse order.
+
 (reverse '(1 2 3))                             ; => (3 2 1)
 
-;; fold-left and fold-right combine list elements using a procedure and
-;; an initial value. They differ in the direction of association.
+;; fold-left combines list elements from left to right. Each procedure
+;; application receives the current accumulator followed by the next list
+;; element, and its result becomes the next accumulator. The call below is
+;; equivalent to:
+;;
+;;   (+ (+ (+ (+ 0 1) 2) 3) 4)
 
 (fold-left + 0 '(1 2 3 4))                     ; => 10
+
+;; fold-right combines list elements from right to left. The initial value
+;; is placed at the right-hand end, and each list element is combined with
+;; the accumulated result to its right. The call below is equivalent to:
+;;
+;;   (cons 1 (cons 2 (cons 3 '())))
+
 (fold-right cons '() '(1 2 3))                 ; => (1 2 3)
 
 
@@ -889,31 +908,31 @@ some-number                                    ; => 3
 
 (define ht (make-hashtable equal-hash equal?))
 
-(hashtable-set! ht '(1 1) 99)
+(hashtable-set! ht '(x x) 99)
 
 ;; hashtable-ref returns the value associated with a key. Its third
 ;; argument is returned when no association exists.
 
-(hashtable-ref ht '(1 1) -1)                   ; => 99
+(hashtable-ref ht '(x x) -1)                   ; => 99
 
 ;; hashtable-update! applies a procedure to the current value, or to the
 ;; supplied default if the key is absent, and stores the result.
 
-(hashtable-update! ht '(1 1) (lambda (n) (+ n 1)) 0)
-(hashtable-ref ht '(1 1) -1)                   ; => 100
+(hashtable-update! ht '(x x) (lambda (n) (+ n 1)) 0)
+(hashtable-ref ht '(x x) -1)                   ; => 100
 
-(hashtable-delete! ht '(1 1))
-(hashtable-ref ht '(1 1) -1)                   ; => -1
+(hashtable-delete! ht '(x x))
+(hashtable-ref ht '(x x) -1)                   ; => -1
 
-(hashtable-update! ht '(1 1) (lambda (n) (+ n 1)) 0)
-(hashtable-ref ht '(1 1) -1)                   ; => 1
+(hashtable-update! ht '(x x) (lambda (n) (+ n 1)) 0)
+(hashtable-ref ht '(x x) -1)                   ; => 1
 
 (hashtable-size ht)                            ; => 1
 
 ;; hashtable-keys and hashtable-values return vectors. The order of entries
 ;; is unspecified.
 
-(hashtable-keys ht)                            ; => #((1 1))
+(hashtable-keys ht)                            ; => #((x x))
 (hashtable-values ht)                          ; => #(1)
 
 ;; hashtable-entries returns two values: a vector of keys and a vector of
@@ -921,7 +940,7 @@ some-number                                    ; => 3
 ;; expression in its body.
 
 (let-values ([(ks vs) (hashtable-entries ht)])
-  (list ks vs))                                ; => (#((1 1)) #(1))
+  (list ks vs))                                ; => (#((x x)) #(1))
 
 
 ;;; Further reading
