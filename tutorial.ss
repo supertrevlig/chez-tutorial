@@ -943,6 +943,68 @@ some-number                                    ; => 3
   (list ks vs))                                ; => (#((x x)) #(1))
 
 
+;;; 14. Records
+;;; ===========
+
+;; A record type describes a fixed collection of named fields. A record is
+;; an instance of a record type. Records are useful when the components of
+;; a value should have names rather than being selected by position.
+;;
+;; The simplified define-record-type form used below has the shape:
+;;
+;;   (define-record-type (type-name constructor-name predicate-name)
+;;     (fields field-spec ...))
+;;
+;; It binds a constructor and a predicate for the record type, together
+;; with an accessor for each field. The constructor accepts one argument
+;; for each field in the order the fields are declared.
+
+(define-record-type (point make-point point?)
+  (fields (immutable x point-x)
+          (immutable y point-y)))
+
+;; An immutable field receives its value when the record is constructed
+;; and cannot subsequently be changed.
+
+(define p (make-point 1 2))
+
+(point? p)                                     ; => #t
+(point? '(1 2))                                ; => #f
+(point-x p)                                    ; => 1
+(point-y p)                                    ; => 2
+
+;; The predicate defined with the record type recognizes instances of that
+;; type. The general record? predicate recognizes records of any type.
+
+(record? p)                                    ; => #t
+(record? 3)                                    ; => #f
+
+;; A mutable field names both an accessor and a setter. The setter replaces
+;; the value stored in that field and returns an unspecified value. Fields
+;; without a setter retain their construction-time values.
+
+(define-record-type (account make-account account?)
+  (fields (immutable owner account-owner)
+          (mutable balance account-balance set-account-balance!)))
+
+(define demo-account (make-account 'ada 100))
+
+(account-owner demo-account)                   ; => ada
+(account-balance demo-account)                 ; => 100
+
+(set-account-balance! demo-account
+                      (+ (account-balance demo-account) 25))
+
+(account-balance demo-account)                 ; => 125
+
+;; record-rtd returns the record-type descriptor for a record. Descriptors
+;; support introspection, including retrieving the type name and a vector
+;; containing the field names in declaration order.
+
+(record-type-name (record-rtd p))              ; => point
+(record-type-field-names (record-rtd p))       ; => #(x y)
+
+
 ;;; Further reading
 ;;; ===============
 ;;;
