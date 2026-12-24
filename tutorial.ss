@@ -428,7 +428,9 @@ x                                        ;  3
 
 (bytevector 1 2 3)                       ;  #vu8(1 2 3)
 
-(make-bytevector 3 9)                    ;  #vu8(9 9 9)
+(bytevector -1)                          ;  #vu8(255)
+
+(make-bytevector 3 255)                  ;  #vu8(255 255 255)
 
 (bytevector-copy #vu8(1 2 3))            ;  #vu8(1 2 3)
 
@@ -453,14 +455,18 @@ x                                        ;  3
 
 (bytevector->s8-list #vu8(0 255 0))      ;  (0 -1 0)
 
+;; Multi-byte
+
 (bytevector-u16-ref #vu8(0 1) 0 'big)    ; 1
 
 (bytevector-u16-ref #vu8(0 1) 0 'little) ; 256
 
-;; bytevector-u16-set! stores a multi-byte value
-(let ([bv (make-bytevector 2 0)])
+(let ([bv (bytevector 0 0)])
   (bytevector-u16-set! bv 0 256 'little)
   bv)                                    ; => #vu8(0 1)
 
+(let ([bv (bytevector 0 0)])
+  (bytevector-u16-set! bv 0 256 'big)
+  bv)                                    ; => #vu8(1 0)
 
 
