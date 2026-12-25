@@ -4,10 +4,6 @@
 ;;; forms, procedures, and data types of Chez Scheme. It is intended to be
 ;;; read and evaluated in one sitting; it is not a complete language manual.
 ;;;
-;;; Start Chez Scheme with the shell command "scheme". At the > prompt,
-;;; enter (load "tutorial.ss"), or copy individual expressions into the
-;;; REPL (read-evaluate-print loop) as you read.
-;;;
 ;;; A semicolon starts a comment that continues to the end of the line.
 ;;; This file uses the following conventions:
 ;;;
